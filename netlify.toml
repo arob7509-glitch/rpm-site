@@ -1,0 +1,21 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+  NODE_VERSION = "20"
+
+# Cache node_modules between builds
+[[plugins]]
+  package = "netlify-plugin-cache-nextjs"
+
+# Redirect www → non-www (canonical)
+[[redirects]]
+  from = "https://www.robertsonpromedia.com/*"
+  to = "https://robertsonpromedia.com/:splat"
+  status = 301
+  force = true
