@@ -22,9 +22,12 @@ export default function ProjectForm({ budgetOptions, projectTypeOptions }: Props
     const data = Object.fromEntries(formData.entries())
 
     try {
-      // Netlify form handling — works automatically when deployed to Netlify
-      // The hidden input "form-name" triggers Netlify's form bot
-      const response = await fetch('/', {
+      // Netlify form handling: Next.js pages aren't static HTML, so Netlify
+      // can't detect/accept submissions against this page directly. Instead
+      // the form is registered via public/__forms.html (scanned at deploy
+      // time) and submissions are POSTed to that static file.
+      // See: https://opennext.js.org/netlify/forms
+      const response = await fetch('/__forms.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data as Record<string, string>).toString(),
